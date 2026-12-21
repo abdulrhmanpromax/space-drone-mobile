@@ -38,20 +38,26 @@ export class MobileTouchControls {
     this.bindHoldButton('btn-touch-turbo', (v) => (this.turboHeld = v));
     this.bindHoldButton('btn-touch-brake', (v) => (this.brakeHeld = v));
 
-    const fireBtn = document.getElementById('btn-touch-fire')!;
-    fireBtn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      this.fireQueued = true;
-      fireBtn.classList.add('pressed');
-    });
-    const clearFire = () => fireBtn.classList.remove('pressed');
-    fireBtn.addEventListener('pointerup', clearFire);
-    fireBtn.addEventListener('pointercancel', clearFire);
-    fireBtn.addEventListener('pointerleave', clearFire);
+    const fireBtn = document.getElementById('btn-touch-fire');
+    if (fireBtn) {
+      const triggerFire = (e: Event) => {
+        e.preventDefault();
+        this.fireQueued = true;
+        fireBtn.classList.add('pressed');
+      };
+      const clearFire = () => fireBtn.classList.remove('pressed');
+      fireBtn.addEventListener('pointerdown', triggerFire);
+      fireBtn.addEventListener('touchstart', triggerFire, { passive: false });
+      fireBtn.addEventListener('pointerup', clearFire);
+      fireBtn.addEventListener('pointercancel', clearFire);
+      fireBtn.addEventListener('pointerleave', clearFire);
+      fireBtn.addEventListener('touchend', clearFire);
+    }
   }
 
   private bindHoldButton(id: string, setter: (active: boolean) => void): void {
-    const el = document.getElementById(id)!;
+    const el = document.getElementById(id);
+    if (!el) return;
     const on = (e: Event) => {
       e.preventDefault();
       setter(true);
@@ -62,9 +68,12 @@ export class MobileTouchControls {
       el.classList.remove('pressed');
     };
     el.addEventListener('pointerdown', on);
+    el.addEventListener('touchstart', on, { passive: false });
     el.addEventListener('pointerup', off);
     el.addEventListener('pointercancel', off);
     el.addEventListener('pointerleave', off);
+    el.addEventListener('touchend', off);
+    el.addEventListener('touchcancel', off);
   }
 
   private bindStick(): void {
@@ -72,7 +81,11 @@ export class MobileTouchControls {
       e.preventDefault();
       if (this.stickPointerId !== null) return;
       this.stickPointerId = e.pointerId;
-      this.stickBase.setPointerCapture(e.pointerId);
+      try {
+        this.stickBase.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore on WebViews that restrict pointer capture
+      }
       const rect = this.stickBase.getBoundingClientRect();
       this.stickCenterX = rect.left + rect.width / 2;
       this.stickCenterY = rect.top + rect.height / 2;

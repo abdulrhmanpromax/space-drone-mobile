@@ -28,8 +28,25 @@ function main(): void {
   const btnReset = document.getElementById('btn-reset') as HTMLButtonElement;
   const btnPlayAgain = document.getElementById('btn-play-again') as HTMLButtonElement;
   const btnSound = document.getElementById('btn-sound') as HTMLButtonElement;
+  const rotateHint = document.getElementById('rotate-hint') as HTMLDivElement | null;
+  const btnDismissRotate = document.getElementById('btn-dismiss-rotate') as HTMLButtonElement | null;
+  if (btnDismissRotate && rotateHint) {
+    const dismiss = () => rotateHint.classList.add('dismissed');
+    btnDismissRotate.addEventListener('click', dismiss);
+    btnDismissRotate.addEventListener('touchend', dismiss);
+  }
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  } catch {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+    } catch {
+      document.body.innerHTML = '<div style="display:grid;place-items:center;height:100vh;padding:24px;text-align:center;color:#f8fafc;background:#050811;font-family:sans-serif"><div><h2>تعذّر تشغيل WebGL على هذا الجهاز</h2><p>تأكد من تحديث متصفح Chrome أو Android System WebView ثم أعد المحاولة.</p></div></div>';
+      return;
+    }
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = false;
@@ -122,9 +139,9 @@ function main(): void {
   });
 
   // Register offline PWA service worker
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && !window.location.hostname.includes('androidplatform')) {
     window.addEventListener('load', () => {
-      void navigator.serviceWorker.register('/sw.js').catch(() => {});
+      void navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
 

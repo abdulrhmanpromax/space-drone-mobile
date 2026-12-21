@@ -146,7 +146,7 @@ export class VRSystem {
     if (pureFpv) this.targetBracket3D.visible = false;
     this.baseYawOffset = null;
 
-    if (!disableGyro) {
+    if (!disableGyro && typeof DeviceOrientationEvent !== 'undefined') {
       // Request iOS 13+ DeviceOrientation permission inside user tap
       const devOrient = DeviceOrientationEvent as unknown as {
         requestPermission?: () => Promise<'granted' | 'denied'>;
@@ -160,7 +160,7 @@ export class VRSystem {
         } catch {
           // Fallback smoothly to fixed forward view
         }
-      } else if ('DeviceOrientationEvent' in window) {
+      } else {
         this.attachGyroListeners();
       }
     }

@@ -27,13 +27,13 @@ body {
   background: #050811;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
   color: #f8fafc;
-  touch-action: none;
 }
 
 #game-canvas {
   display: block;
   width: 100vw;
   height: 100vh;
+  touch-action: none;
 }
 
 .hidden {
@@ -65,7 +65,7 @@ body {
 }
 
 @media (orientation: portrait) and (max-width: 700px) {
-  #rotate-hint {
+  #rotate-hint:not(.dismissed) {
     display: flex;
   }
 }
@@ -200,6 +200,13 @@ body {
   box-shadow: 0 0 6px var(--red);
 }
 
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  pointer-events: auto;
+}
+
 .action-chip {
   min-width: 44px;
   height: 38px;
@@ -212,6 +219,9 @@ body {
   color: #fff;
   font-size: 11px;
   font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
 }
 
 .action-chip:active {
