@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#050811" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <title>Space Drone</title>
+  </head>
+  <body>
+    <canvas id="game-canvas" role="img" aria-label="Space Drone 3D mobile game"></canvas>
+
+    <!-- Portrait Orientation Prompt -->
+    <div id="rotate-hint" aria-hidden="true">
+      <div class="rotate-card">
+        <div class="rotate-icon">📱↻</div>
+        <h2>دوّر الجوال بالوضع الأفقي</h2>
+        <p>Rotate your phone to landscape for the best flight experience</p>
+      </div>
+    </div>
+
+    <!-- Optional VR BOX Overlay -->
+    <div id="vr-overlay" class="hidden" aria-hidden="true">
+      <div class="vr-eye-mask left-eye"></div>
+      <div class="vr-center-divider"></div>
+      <div class="vr-eye-mask right-eye"></div>
+      <button id="btn-vr-exit" class="vr-exit-chip" type="button">✕ Exit VR</button>
+    </div>
+
+    <!-- Mobile HUD -->
+    <div id="hud">
+      <!-- Top Bar -->
+      <div id="top-bar">
+        <div id="top-left">
+          <div id="mode-pill" class="glass-pill">
+            <span class="status-dot"></span>
+            <span id="mode-label">READY</span>
+          </div>
+          <div class="glass-pill mono">
+            <span class="muted">TGT</span>
+            <strong id="targets-counter">0/10</strong>
+            <span class="sep">|</span>
+            <div id="missile-bars">
+              <span class="msl-pip ready"></span>
+              <span class="msl-pip ready"></span>
+              <span class="msl-pip ready"></span>
+              <span class="msl-pip ready"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="top-center" class="glass-pill mono">
+          <span><strong id="tele-speed">0</strong><small>km/h</small></span>
+          <span class="sep">•</span>
+          <span><strong id="tele-alt">2</strong><small>m</small></span>
+        </div>
+
+        <div id="top-right">
+          <button id="btn-vr" class="action-chip" type="button">🥽 VR</button>
+          <button id="btn-view" class="action-chip" type="button">CAM</button>
+          <button id="btn-reset" class="action-chip" type="button">↺</button>
+          <button id="btn-sound" class="action-chip" type="button" aria-label="Sound">🔊</button>
+        </div>
+      </div>
+
+      <!-- Target Lock Box -->
+      <div id="target-lock-box" class="hidden" aria-hidden="true">
+        <div class="lock-corners"></div>
+        <div id="lock-label">LOCK</div>
+      </div>
+
+      <!-- Mission Complete Banner -->
+      <div id="mission-banner" class="hidden">
+        <div class="banner-title">MISSION COMPLETE</div>
+        <button id="btn-play-again" class="play-again-btn" type="button">Play Again</button>
+      </div>
+
+      <!-- Left Virtual Thumbstick -->
+      <div id="touch-stick-zone">
+        <div id="touch-stick-base">
+          <div class="stick-cross"></div>
+          <div id="touch-stick-thumb"></div>
+        </div>
+      </div>
+
+      <!-- Right Touch Action Buttons -->
+      <div id="touch-actions">
+        <div class="alt-col">
+          <button id="btn-touch-up" class="pad-btn small" type="button" aria-label="Climb">▲</button>
+          <button id="btn-touch-down" class="pad-btn small" type="button" aria-label="Descend">▼</button>
+        </div>
+        <div class="action-grid">
+          <button id="btn-touch-turbo" class="pad-btn turbo" type="button">⚡</button>
+          <button id="btn-touch-brake" class="pad-btn brake" type="button">■</button>
+          <button id="btn-touch-fire" class="pad-btn fire" type="button">🚀<small>FIRE</small></button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
