@@ -71,7 +71,19 @@ Licensed under the **MIT License** — see [LICENSE](LICENSE) and [CONTRIBUTING.
 
 <div align="center">
 
-<a href="https://github.com/abdulrhmanpromax"><img src="https://abdulrhmanpromax.github.io/brand/wordmark.png" height="28" alt="Abdulrahman Al-Dharhani" /></a>
+<a href="https://github.com/abdulrhmanpromax">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdulrhmanpromax/abdulrhmanpromax/main/assets/emblem-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="https://abdulrhmanpromax.github.io/brand/emblem.png" />
+    <img src="https://raw.githubusercontent.com/abdulrhmanpromax/abdulrhmanpromax/main/assets/emblem-dark.png" height="30" align="absmiddle" alt="Emblem" />
+  </picture>
+  &nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdulrhmanpromax/abdulrhmanpromax/main/assets/wordmark-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="https://abdulrhmanpromax.github.io/brand/wordmark.png" />
+    <img src="https://raw.githubusercontent.com/abdulrhmanpromax/abdulrhmanpromax/main/assets/wordmark-dark.png" height="28" align="absmiddle" alt="ABDULRAHMAN AL-DHARHANI" />
+  </picture>
+</a>
 
 <sub>Part of the <a href="https://abdulrhmanpromax.github.io">Abdulrahman Al-Dharhani</a> Open-Source Suite</sub>
 
